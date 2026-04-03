@@ -1,0 +1,29 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">The Jade Narrative logo</title>
+  <desc id="desc">A circular emerald emblem with a jade gem and gold accent line.</desc>
+  <defs>
+    <linearGradient id="bg" x1="40" y1="32" x2="224" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B6B3A"/>
+      <stop offset="1" stop-color="#0E3D28"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="92" y1="72" x2="164" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F3D3"/>
+      <stop offset="0.45" stop-color="#7BE0A0"/>
+      <stop offset="1" stop-color="#2DA86A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="78" y1="56" x2="180" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7D66E"/>
+      <stop offset="1" stop-color="#D79C21"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="116" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="108" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <path d="M128 42L186 76V140L128 214L70 140V76L128 42Z" fill="url(#jade)"/>
+  <path d="M128 58L168 82V130L128 182L88 130V82L128 58Z" fill="#0F5C39" opacity="0.45"/>
+  <path d="M128 58L168 82L128 108L88 82L128 58Z" fill="url(#gold)"/>
+  <path d="M128 108L168 82V130L128 158L88 130V82L128 108Z" fill="#FFFFFF" opacity="0.12"/>
+  <path d="M128 108L168 82L186 76" stroke="rgba(255,255,255,0.7)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 108L70 76" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 108V214" stroke="rgba(255,255,255,0.18)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 42V58" stroke="rgba(255,255,255,0.45)" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
@@ -5,11 +6,20 @@ export default function Footer() {
     <footer className="w-full border-t border-stone-100 bg-stone-50 text-stone-500 py-16 px-12">
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
         <div className="col-span-2 md:col-span-1">
-          <div
-            className="italic text-emerald-800 text-xl mb-6"
-            style={{ fontFamily: "var(--font-headline)" }}
-          >
-            The Jade Narrative
+          <div className="flex items-center gap-3 mb-6">
+            <Image
+              src="/jade-logo.svg"
+              alt="The Jade Narrative logo"
+              width={42}
+              height={42}
+              className="h-10 w-10 rounded-full shadow-sm shadow-emerald-900/15"
+            />
+            <div
+              className="italic text-emerald-800 text-xl"
+              style={{ fontFamily: "var(--font-headline)" }}
+            >
+              The Jade Narrative
+            </div>
           </div>
           <p className="text-xs leading-relaxed max-w-xs">
             Nâng tầm tâm hồn thông qua vẻ đẹp vĩnh cửu của Cẩm thạch Myanmar

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth/admin";
 
 /**
  * GET /api/admin/customers
@@ -8,6 +9,9 @@ import { createAdminClient } from "@/lib/supabase/server";
  * Requires service role key (admin client) to bypass RLS on profiles.
  */
 export async function GET(request: NextRequest) {
+  const auth = await requireAdmin();
+  if (!auth.ok) return auth.response;
+
   const supabase = createAdminClient();
   const { searchParams } = new URL(request.url);
 

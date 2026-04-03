@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   description:
     "Vẻ đẹp vĩnh cửu kết tinh trong từng phiến đá. Những tuyệt tác cẩm thạch được tuyển chọn, mang hơi thở của trí tuệ cổ xưa và sự sang trọng hiện đại.",
   keywords: ["ngọc cẩm thạch", "trang sức phong thủy", "vòng tay theo mệnh", "jade", "phong thủy"],
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-icon.svg",
+  },
   openGraph: {
     title: "The Jade Narrative",
     description: "Ngọc Cẩm Thạch Tự Nhiên & Vẻ Đẹp Vĩnh Cửu",

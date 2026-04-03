@@ -44,3 +44,7 @@ next-env.d.ts
 AGENTS.md
 AI.md
 CLAUDE.md
+RULES.md
+
+# local supabase infra (do not publish)
+.supabase/

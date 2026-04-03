@@ -7,6 +7,171 @@ Format: [Version] — YYYY-MM-DD
 
 ---
 
+## [0.5.13] — 2026-04-03
+
+### Fixed
+
+- **Super Admin Routing** (`src/app/login/page.tsx`, `src/app/account/page.tsx`, `src/app/admin/layout.tsx`)
+  - Login and route guards now honor `auth.users.raw_app_meta_data` first
+  - Super admin accounts bootstrap with metadata so they can route to `/admin` immediately
+
+## [0.5.12] — 2026-04-03
+
+### Fixed
+
+- **Account Route Redirect** (`src/app/account/page.tsx`)
+  - Admin and super-admin sessions are now redirected away from `/account` to `/admin`
+  - Prevents privileged users from landing in the customer dashboard
+
+## [0.5.11] — 2026-04-03
+
+### Fixed
+
+- **Super Admin Redirect** (`src/app/login/page.tsx`)
+  - Login now prioritizes `profiles.is_super_admin = true` so super admin accounts land on `/admin`
+  - Preserves existing customer fallback to `/account` for non-admin users
+
+## [0.5.10] — 2026-04-03
+
+### Added
+
+- **Super Admin Bootstrap Helper** (`.supabase/bootstrap_super_admin.sql`)
+  - Added a one-time local SQL file to mark an existing account as super admin by email
+
+## [0.5.9] — 2026-04-03
+
+### Fixed
+
+- **Supabase Signup Trigger** (`.supabase/full_schema.sql`)
+  - Removed stray trigger lines that were outside the function body
+  - Kept the phone write-back inside `public.handle_new_user_profile()` only
+
+## [0.5.8] — 2026-04-03
+
+### Changed
+
+- **Favicon Refinement** (`src/app/icon.svg`, `src/app/apple-icon.svg`)
+  - Reworked the icon into a simpler, higher-contrast jade mark for clearer tab visibility
+
+## [0.5.7] — 2026-04-03
+
+### Changed
+
+- **Browser Favicon** (`src/app/layout.tsx`, `src/app/icon.svg`, `src/app/apple-icon.svg`)
+  - Replaced the default app icon with a custom jade emblem
+  - Set metadata icons to the new SVG assets for consistent tab and iOS display
+
+## [0.5.6] — 2026-04-03
+
+### Added
+
+- **Custom Brand Logo** (`public/jade-logo.svg`)
+  - Added a bespoke emerald/jade emblem for the storefront brand
+  - Integrated in the navbar, footer, and admin sidebar
+
+## [0.5.5] — 2026-04-03
+
+### Changed
+
+- **Registration Form** (`src/app/login/page.tsx`)
+  - Added required phone number field to account registration
+  - Registration now stores `full_name` and `phone` in auth metadata for profile creation
+
+- **Customer Profile Autofill Data** (`src/app/account/page.tsx`, `.supabase/full_schema.sql`)
+  - Account page now reads `full_name`, `phone`, and `address`
+  - Signup trigger persists phone into `profiles` for later prefill flows
+
+## [0.5.4] — 2026-04-03
+
+### Security
+
+- **Privilege Escalation Prevention** (`.supabase/full_schema.sql`)
+  - Revoked direct updates to `profiles.role` and `profiles.is_super_admin` for anon/authenticated
+  - Kept customer profile edits limited to non-privileged columns (`full_name`, `phone`, `address`)
+
+- **Super Admin Function Lockdown** (`.supabase/full_schema.sql`)
+  - Removed execute grants for anon/authenticated on `is_super_admin`, `grant_admin`, `revoke_admin`
+  - Granted execute only to `service_role`
+
+- **Order Insert Policy Hardening** (`.supabase/full_schema.sql`)
+  - Replaced open insert check with `user_id IS NULL OR user_id = auth.uid()`
+
+## [0.5.3] — 2026-04-03
+
+### Added
+
+- **Local Supabase SQL Bundle** (`.supabase/full_schema.sql`)
+  - Added a consolidated SQL bootstrap file for schema + policies + triggers + auth helpers
+  - Includes DB-only super-admin role management functions
+
+### Changed
+
+- **Publish Safety** (`.gitignore`)
+  - Added `.supabase/` to gitignore so local DB operations are not published to GitHub
+
+## [0.5.2] — 2026-04-03
+
+### Added
+
+- **Sign-up on Login Page** (`src/app/login/page.tsx`)
+  - Added register mode directly on `/login`
+  - New accounts are created with default customer metadata
+  - Added success notice when email verification is required
+
+### Changed
+
+- **Customer-first Login Copy** (`src/app/login/page.tsx`)
+  - Updated messaging to focus on shopping/customer journey only
+  - Removed admin-oriented wording from the visible login description
+
+## [0.5.1] — 2026-04-03
+
+### Added
+
+- **Customer Account Page** (`src/app/account/page.tsx`)
+  - Introduced `/account` as the default post-login dashboard for customer users
+  - Route requires authentication and redirects guests to `/login?next=/account`
+
+### Changed
+
+- **Unified Login Redirect Logic** (`src/app/login/page.tsx`)
+  - Login now supports both customer and admin accounts on one page
+  - After sign-in, role is loaded from `profiles` to determine destination:
+    - `admin` -> `/admin`
+    - non-admin -> `/account`
+  - Added safety fallback so non-admin users are not redirected into admin paths via `next`
+
+## [0.5.0] — 2026-04-03
+
+### Added
+
+- **Admin Login Page** (`src/app/login/page.tsx`)
+  - Dedicated sign-in screen for back-office access
+  - Uses Supabase email/password auth (`signInWithPassword`)
+  - Supports redirect target via `?next=` query
+  - Displays forbidden message when account is not admin
+
+- **Reusable Admin Auth Guard** (`src/lib/auth/admin.ts`)
+  - Added `requireAdmin()` helper for route-level authorization
+  - Validates both active session and `profiles.role = 'admin'`
+  - Returns standardized JSON errors for unauthorized access
+
+- **Admin Session UI in Sidebar** (`src/components/layout/AdminSidebar.tsx`)
+  - Shows signed-in admin name/email in profile block
+  - Added `Đăng xuất` button using Supabase `auth.signOut()`
+
+### Changed
+
+- **Admin Layout Protection** (`src/app/admin/layout.tsx`)
+  - Converted to async server layout
+  - Redirects unauthenticated users to `/login?next=/admin`
+  - Redirects non-admin users to `/login?next=/admin&error=forbidden`
+
+- **Admin API Authorization**
+  - `GET /api/admin/stats` now requires admin auth guard
+  - `GET /api/admin/customers` now requires admin auth guard
+  - Unauthorized calls return `401`, non-admin calls return `403`
+
 ## [0.4.0] — 2026-04-03
 
 ### Added

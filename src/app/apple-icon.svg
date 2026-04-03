@@ -1,0 +1,7 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="180" rx="40" fill="#0B6B3A"/>
+  <circle cx="90" cy="90" r="72" fill="#0E3D28" opacity="0.28"/>
+  <path d="M90 32L126 57V93L90 146L54 93V57L90 32Z" fill="#C9F3D3"/>
+  <path d="M90 49L110 63V82L90 106L70 82V63L90 49Z" fill="#D79C21"/>
+  <path d="M90 49L110 63L90 74L70 63L90 49Z" fill="#FFFFFF" opacity="0.16"/>
+</svg>

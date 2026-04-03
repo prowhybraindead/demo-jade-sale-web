@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth/admin";
 
 /**
  * GET /api/admin/stats
@@ -7,6 +8,9 @@ import { createAdminClient } from "@/lib/supabase/server";
  * Compares current 30-day period vs previous 30-day period.
  */
 export async function GET() {
+  const auth = await requireAdmin();
+  if (!auth.ok) return auth.response;
+
   const supabase = createAdminClient();
 
   const now = new Date();

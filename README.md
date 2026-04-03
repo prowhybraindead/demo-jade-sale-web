@@ -37,9 +37,15 @@ The Jade Narrative is a full-stack e-commerce platform featuring a complete shop
 
 ### Storefront
 
+- **Brand icon** — simplified jade favicon at `/icon.svg` and `/apple-icon.svg` for sharper tab display
+- **Brand logo** — custom jade emblem at `/jade-logo.svg`, used in navbar and footer
 - **Homepage** — hero, featured products, feng shui element guide
 - **Product listing** — filter by category, ngũ hành element, color, price range
 - **Product detail** — image gallery, size selector, quantity, certification accordion
+- **Customer account** — `/account` dashboard for signed-in customer area
+- **Customer account** — `/account` redirects admins/super admins to `/admin`
+- **Account registration** — users can create new accounts from `/login` (default role: customer, captures full name + phone)
+- **Super admin bootstrap** — one-time file writes auth metadata so privileged users route correctly on first login
 - **Cart drawer** — slide-in panel with quantity controls and item management (no page reload)
 - **Buy Now** — single-product checkout via sessionStorage temp cart, does not affect regular cart
 - **Checkout** — shipping address form, standard / express shipping, VietQR + MoMo payment panels
@@ -54,6 +60,12 @@ The Jade Narrative is a full-stack e-commerce platform featuring a complete shop
 
 ### Admin
 
+- **Unified login** — `/login` supports both customer/admin accounts with customer-facing messaging
+- **Role-based redirect** — admin accounts go to `/admin`, customer accounts go to `/account`
+- **Route protection** — `/admin` layout validates active session and checks `profiles.role = 'admin'`
+- **API protection** — `/api/admin/stats` and `/api/admin/customers` return `401/403` when unauthorized
+- **Session controls** — admin identity shown in sidebar + one-click sign-out
+- **Profile autofill data** — customer profile stores `full_name`, `phone`, and `address` for later checkout prefill
 - **Dashboard** — live KPIs from Supabase: revenue, new orders (30-day), customers, AOV, period-over-period % change
 - **Products** — full Add/Edit modal (name, slug, price, stock, category, ngũ hành, images, size options, certifications), status toggle, bulk delete
 - **Orders** — inline shipping status dropdown with real-time DB save, CSV export
@@ -129,6 +141,8 @@ npm run dev
 | URL | Description |
 | --- | --- |
 | `http://localhost:3000` | Storefront |
+| `http://localhost:3000/login` | Customer/Admin login |
+| `http://localhost:3000/account` | Customer account dashboard |
 | `http://localhost:3000/admin` | Admin panel |
 | `http://localhost:3000/sandbox/momo` | MoMo payment simulator |
 
@@ -146,6 +160,10 @@ src/
 │   ├── checkout/
 │   │   ├── page.tsx                    # Checkout (form + payment panels)
 │   │   └── success/page.tsx            # Order confirmation
+│   ├── account/
+│   │   └── page.tsx                    # Customer account dashboard
+│   ├── login/
+│   │   └── page.tsx                    # Customer/Admin login page
 │   ├── sandbox/momo/page.tsx           # MoMo simulator (dev only)
 │   ├── admin/
 │   │   ├── page.tsx                    # Dashboard — live KPIs
@@ -177,9 +195,10 @@ src/
 │       ├── VietQRPanel.tsx             # QR generation + 5s auto-polling
 │       └── MoMoPanel.tsx               # MoMo redirect flow
 ├── hooks/
-│   ├── useCart.ts                      # localStorage cart + createOrder()
-│   └── useAuth.ts                      # Auth state wrapper
+│   └── useCart.ts                      # localStorage cart + createOrder()
 ├── lib/
+│   ├── auth/
+│   │   └── admin.ts                    # Shared admin auth guard
 │   ├── supabase/                       # Browser + server + admin clients
 │   ├── payment/
 │   │   ├── vietqr.ts                   # Sandbox/production QR logic
@@ -255,7 +274,20 @@ Clicking **"Mua ngay"** on a product detail page saves a single-item cart to `se
 | `/admin/orders` | Orders table — inline shipping status update, CSV export, 4-stat summary |
 | `/admin/customers` | Customer list — total spend, VVIP badge (≥ 40 triệu), new member filter |
 
-Admin routes use `createAdminClient()` (Supabase service role key) to bypass RLS where needed.
+Access control:
+
+- `/admin` requires a valid Supabase session and `profiles.role = 'admin'`
+- `/api/admin/*` endpoints reject unauthorized users (`401`) and non-admin users (`403`)
+
+Admin data routes still use `createAdminClient()` (service role key) for privileged read access after guard checks pass.
+
+Set an account as admin:
+
+```sql
+UPDATE profiles
+SET role = 'admin'
+WHERE id = '<auth_user_uuid>';
+```
 
 ---
 
@@ -295,6 +327,22 @@ MOMO_REDIRECT_URL=         # https://yourdomain.com/checkout/success
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
+
+---
+
+## Local Supabase SQL Bundle
+
+- A full local SQL bundle is maintained at [.supabase/full_schema.sql](.supabase/full_schema.sql).
+- This file includes schema, enums, triggers, RLS policies, and super-admin DB functions.
+- Registration trigger stores profile `full_name` and `phone` for customer autofill flows.
+- The signup trigger is kept inside the function body so `phone` is written without SQL editor errors.
+- One-time super admin setup helper: [.supabase/bootstrap_super_admin.sql](.supabase/bootstrap_super_admin.sql)
+- Folder [.supabase](.supabase) is gitignored to keep DB operations local-only (not published to GitHub).
+- Run the file directly in Supabase SQL Editor when you need full bootstrap/rebuild.
+- Security hardening included:
+  - Users cannot update privileged fields `profiles.role` and `profiles.is_super_admin` directly.
+  - Admin role functions (`grant_admin`, `revoke_admin`) are not executable by anon/authenticated roles.
+  - Order insert policy only allows `user_id IS NULL` (guest) or `user_id = auth.uid()`.
 
 ---
 

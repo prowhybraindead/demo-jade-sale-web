@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
@@ -18,10 +19,18 @@ export default function Navbar({ activeItem }: NavbarProps) {
       <nav className="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-xl shadow-sm px-12 py-4 flex justify-between items-center max-w-[1920px] mx-auto">
         <Link
           href="/"
-          className="text-2xl font-bold tracking-tighter text-emerald-900"
+          className="flex items-center gap-3 text-2xl font-bold tracking-tighter text-emerald-900"
           style={{ fontFamily: "var(--font-headline)" }}
         >
-          Jade Narrative
+          <Image
+            src="/jade-logo.svg"
+            alt="The Jade Narrative logo"
+            width={40}
+            height={40}
+            priority
+            className="h-10 w-10 rounded-full shadow-sm shadow-emerald-900/15"
+          />
+          <span className="hidden sm:inline">Jade Narrative</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-10 text-sm tracking-widest uppercase font-label">
